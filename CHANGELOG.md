@@ -2,6 +2,11 @@ TODO
 ===========================================================
 * Move to Helper\Form
 
+periodical 2026.12.23
+===========================================================
+* [fix] Do not publish entries when the plugin is not enabled on the blog
+* [refactor] Apply Rector suggestions
+
 periodical 2026.11.23
 ===========================================================
 * [new] Family of the ClaudetteMcp tools, for the keys limited to some families
