@@ -38,6 +38,11 @@ class Frontend
             $tools->append(new ClaudetteMcp\SetPostPeriod());
         });
 
+        // Nothing is published if the plugin is not enabled on this blog
+        if (!My::settings()->getBool('periodical_active', false)) {
+            return true;
+        }
+
         // Periods are only updated on these pages
         if (!App::url()->isType(['default', 'feed'])) {
             return true;
