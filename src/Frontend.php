@@ -83,7 +83,8 @@ class Frontend
                     if ($cur_ts < $now_ts && $now_ts < $end_ts) {
                         $max_nb  = $periods->intField('periodical_pub_nb');
                         $last_nb = 0;
-                        $last_ts = $loop_ts = $cur_ts;
+                        $last_ts = $cur_ts;
+                        $loop_ts = $cur_ts;
                         $limit   = 0;
 
                         try {
@@ -94,7 +95,7 @@ class Frontend
                                 $loop_ts = Dater::getNextTime($loop_ts, $periods->strField('periodical_pub_int'));
                                 $limit += 1;
                             }
-                        } catch (Exception $e) {
+                        } catch (Exception) {
                         }
 
                         // If period need update
@@ -166,7 +167,7 @@ class Frontend
                     }
                 }
                 Utils::unlockUpdate();
-            } catch (Exception $e) {
+            } catch (Exception) {
                 Utils::unlockUpdate();
             }
         });
